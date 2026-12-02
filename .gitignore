@@ -1,0 +1,25 @@
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+node_modules/
+vendor/
+
+# Build artifacts
+.next/
+WebServer/frontend/.next/
+WebServer/frontend/out/
+WebServer/backend/public/build/
+WebServer/backend/public/hot
+WebServer/backend/storage/*.key
+
+# Logs & caches
+*.log
+.DS_Store
+Thumbs.db
+
+# Local test brief & helper scripts
+*.pdf
+push-step.ps1
