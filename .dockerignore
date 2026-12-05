@@ -1,0 +1,8 @@
+# Laravel backend build exclusions
+WebServer/backend/vendor
+WebServer/backend/node_modules
+WebServer/backend/.env
+WebServer/backend/storage/logs/*.log
+WebServer/frontend
+.git
+*.pdf
