@@ -130,7 +130,7 @@ function PostDetailContent() {
           <span className="loading loading-spinner loading-md" />
         </div>
       ) : post ? (
-        <article className="rounded-box border border-base-300 bg-base-100 p-6 space-y-4">
+        <article className="rounded-box border border-base-300 bg-base-100 p-6 sm:p-8 shadow-xs space-y-5">
           <div className="flex flex-wrap items-start justify-between gap-4 border-b border-base-200 pb-4">
             <div className="space-y-1.5">
               <h1 className="text-xl font-semibold">{post.title}</h1>

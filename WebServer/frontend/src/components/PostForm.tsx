@@ -37,13 +37,11 @@ export default function PostForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-4">
-      <div className="form-control">
-        <label className="label pb-1" htmlFor="post-title">
-          <span className="label-text inline-flex items-center gap-1.5 text-sm font-medium">
-            <Type className="h-3.5 w-3.5 text-base-content/60" />
-            <span>Judul</span>
-          </span>
+    <form onSubmit={handleSubmit} noValidate>
+      <fieldset className="fieldset space-y-2">
+        <label className="label" htmlFor="post-title">
+          <Type className="h-3.5 w-3.5" />
+          Judul
         </label>
         <input
           id="post-title"
@@ -51,22 +49,16 @@ export default function PostForm({
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="Judul post"
-          className={`input input-bordered w-full ${
-            fieldErrors?.title ? "input-error" : ""
-          }`}
+          className={`input w-full ${fieldErrors?.title ? "input-error" : ""}`}
           maxLength={255}
         />
         {fieldErrors?.title && (
-          <p className="text-error text-xs mt-1">{fieldErrors.title[0]}</p>
+          <p className="text-error text-xs">{fieldErrors.title[0]}</p>
         )}
-      </div>
 
-      <div className="form-control">
-        <label className="label pb-1" htmlFor="post-content">
-          <span className="label-text inline-flex items-center gap-1.5 text-sm font-medium">
-            <AlignLeft className="h-3.5 w-3.5 text-base-content/60" />
-            <span>Konten</span>
-          </span>
+        <label className="label mt-2" htmlFor="post-content">
+          <AlignLeft className="h-3.5 w-3.5" />
+          Konten
         </label>
         <textarea
           id="post-content"
@@ -74,33 +66,33 @@ export default function PostForm({
           onChange={(e) => setContent(e.target.value)}
           placeholder="Tulis konten post..."
           rows={7}
-          className={`textarea textarea-bordered w-full ${
+          className={`textarea w-full ${
             fieldErrors?.content ? "textarea-error" : ""
           }`}
         />
         {fieldErrors?.content && (
-          <p className="text-error text-xs mt-1">{fieldErrors.content[0]}</p>
+          <p className="text-error text-xs">{fieldErrors.content[0]}</p>
         )}
-      </div>
 
-      <div className="flex items-center justify-end gap-2 pt-2">
-        <Link href={cancelHref} className="btn btn-ghost btn-sm gap-1.5">
-          <X className="h-3.5 w-3.5" />
-          <span>Batal</span>
-        </Link>
-        <button
-          type="submit"
-          disabled={submitting}
-          className="btn btn-primary btn-sm gap-1.5"
-        >
-          {submitting ? (
-            <span className="loading loading-spinner loading-xs" />
-          ) : (
-            <Save className="h-3.5 w-3.5" />
-          )}
-          <span>{submitLabel}</span>
-        </button>
-      </div>
+        <div className="flex items-center justify-end gap-2 pt-3">
+          <Link href={cancelHref} className="btn btn-ghost btn-sm gap-1.5">
+            <X className="h-3.5 w-3.5" />
+            Batal
+          </Link>
+          <button
+            type="submit"
+            disabled={submitting}
+            className="btn btn-neutral btn-sm gap-1.5"
+          >
+            {submitting ? (
+              <span className="loading loading-spinner loading-xs" />
+            ) : (
+              <Save className="h-3.5 w-3.5" />
+            )}
+            {submitLabel}
+          </button>
+        </div>
+      </fieldset>
     </form>
   );
 }

@@ -113,7 +113,7 @@ function EditPostContent() {
           <span className="loading loading-spinner loading-md" />
         </div>
       ) : post ? (
-        <div className="rounded-box border border-base-300 bg-base-100 p-6">
+        <div className="rounded-box border border-base-300 bg-base-100 p-6 sm:p-8 shadow-xs">
           <h1 className="flex items-center gap-2 text-lg font-semibold mb-4">
             <Pencil className="h-5 w-5 text-primary" />
             <span>Edit Post</span>

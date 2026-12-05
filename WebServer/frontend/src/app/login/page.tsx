@@ -45,80 +45,78 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="mx-auto mt-16 max-w-sm">
-      <div className="card bg-base-100 border border-base-300">
-        <div className="card-body gap-4">
-          <h1 className="flex items-center gap-2 text-xl font-semibold">
-            <LogIn className="h-5 w-5 text-primary" />
-            <span>Sign In</span>
-          </h1>
+    <div className="hero min-h-[calc(100vh-4rem)]">
+      <div className="hero-content w-full max-w-sm p-0">
+        <div className="card bg-base-100 w-full shrink-0 shadow-2xl">
+          <div className="card-body">
+            <h1 className="card-title text-xl mb-1">Sign In</h1>
 
-          <form onSubmit={handleSubmit} noValidate className="space-y-3">
-            <div className="form-control">
-              <label className="label pb-1" htmlFor="login-email">
-                <span className="label-text text-sm">Email</span>
-              </label>
-              <label
-                htmlFor="login-email"
-                className={`input input-bordered flex w-full items-center gap-2 ${
-                  fieldErrors.email ? "input-error" : ""
-                }`}
-              >
-                <Mail className="h-4 w-4 shrink-0 text-base-content/50" />
-                <input
-                  id="login-email"
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="email@example.com"
-                  className="grow bg-transparent outline-none"
-                  autoComplete="email"
+            <form onSubmit={handleSubmit} noValidate>
+              <fieldset className="fieldset">
+                <label className="label" htmlFor="login-email">
+                  Email
+                </label>
+                <label
+                  htmlFor="login-email"
+                  className={`input w-full ${
+                    fieldErrors.email ? "input-error" : ""
+                  }`}
+                >
+                  <Mail className="h-4 w-4 opacity-50" />
+                  <input
+                    id="login-email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="Email"
+                    autoComplete="email"
+                  />
+                </label>
+                {fieldErrors.email && (
+                  <p className="text-error text-xs mt-1">
+                    {fieldErrors.email[0]}
+                  </p>
+                )}
+
+                <label className="label mt-2" htmlFor="login-password">
+                  Password
+                </label>
+                <PasswordInput
+                  id="login-password"
+                  value={password}
+                  onChange={setPassword}
+                  placeholder="Password"
+                  autoComplete="current-password"
+                  hasError={Boolean(fieldErrors.password)}
                 />
-              </label>
-              {fieldErrors.email && (
-                <p className="text-error text-xs mt-1">{fieldErrors.email[0]}</p>
-              )}
-            </div>
+                {fieldErrors.password && (
+                  <p className="text-error text-xs mt-1">
+                    {fieldErrors.password[0]}
+                  </p>
+                )}
 
-            <div className="form-control">
-              <label className="label pb-1" htmlFor="login-password">
-                <span className="label-text text-sm">Password</span>
-              </label>
-              <PasswordInput
-                id="login-password"
-                value={password}
-                onChange={setPassword}
-                placeholder="Password"
-                autoComplete="current-password"
-                hasError={Boolean(fieldErrors.password)}
-              />
-              {fieldErrors.password && (
-                <p className="text-error text-xs mt-1">
-                  {fieldErrors.password[0]}
-                </p>
-              )}
-            </div>
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="btn btn-neutral mt-4"
+                >
+                  {submitting ? (
+                    <span className="loading loading-spinner loading-xs" />
+                  ) : (
+                    <LogIn className="h-4 w-4" />
+                  )}
+                  Sign In
+                </button>
+              </fieldset>
+            </form>
 
-            <button
-              type="submit"
-              disabled={submitting}
-              className="btn btn-primary w-full mt-2 gap-1.5"
-            >
-              {submitting ? (
-                <span className="loading loading-spinner loading-xs" />
-              ) : (
-                <LogIn className="h-4 w-4" />
-              )}
-              <span>Sign In</span>
-            </button>
-          </form>
-
-          <p className="text-sm text-base-content/70">
-            Belum punya akun?{" "}
-            <Link href="/register" className="link link-primary">
-              Sign Up
-            </Link>
-          </p>
+            <p className="text-sm text-center mt-2">
+              Belum punya akun?{" "}
+              <Link href="/register" className="link link-hover font-medium">
+                Sign Up
+              </Link>
+            </p>
+          </div>
         </div>
       </div>
     </div>

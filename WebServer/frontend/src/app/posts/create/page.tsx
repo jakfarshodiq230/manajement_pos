@@ -51,7 +51,7 @@ export default function CreatePostPage() {
           </ul>
         </div>
 
-        <div className="rounded-box border border-base-300 bg-base-100 p-6">
+        <div className="rounded-box border border-base-300 bg-base-100 p-6 sm:p-8 shadow-xs">
           <h1 className="flex items-center gap-2 text-lg font-semibold mb-4">
             <FilePlus2 className="h-5 w-5 text-primary" />
             <span>Tambah Post</span>

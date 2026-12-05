@@ -143,14 +143,14 @@ function PostsListContent() {
               <option value={10}>10 / halaman</option>
             </select>
           </div>
-          <Link href="/posts/create" className="btn btn-primary btn-sm gap-1">
+          <Link href="/posts/create" className="btn btn-neutral btn-sm gap-1">
             <Plus className="h-4 w-4" />
             <span>Tambah Post</span>
           </Link>
         </div>
       </div>
 
-      <div className="overflow-x-auto rounded-box border border-base-300 bg-base-100">
+      <div className="overflow-x-auto rounded-box border border-base-300 bg-base-100 shadow-xs">
         {loading ? (
           <div className="flex justify-center py-14">
             <span className="loading loading-spinner loading-md" />
@@ -161,8 +161,8 @@ function PostsListContent() {
             <span>Belum ada data post.</span>
           </div>
         ) : (
-          <table className="table table-zebra">
-            <thead>
+          <table className="table">
+            <thead className="bg-base-200/70">
               <tr>
                 <th className="w-12">#</th>
                 <th>Judul</th>
@@ -176,7 +176,7 @@ function PostsListContent() {
                 const isOwner = user?.id === post.user_id;
                 const rowNumber = (meta?.from ?? 1) + idx;
                 return (
-                  <tr key={post.id}>
+                  <tr key={post.id} className="hover:bg-base-200/40">
                     <td className="text-base-content/60">{rowNumber}</td>
                     <td>
                       <Link

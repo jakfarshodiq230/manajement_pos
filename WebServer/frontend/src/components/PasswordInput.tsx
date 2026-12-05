@@ -25,11 +25,9 @@ export default function PasswordInput({
   return (
     <label
       htmlFor={id}
-      className={`input input-bordered flex w-full items-center gap-2 ${
-        hasError ? "input-error" : ""
-      }`}
+      className={`input w-full ${hasError ? "input-error" : ""}`}
     >
-      <Lock className="h-4 w-4 shrink-0 text-base-content/50" />
+      <Lock className="h-4 w-4 opacity-50" />
       <input
         id={id}
         type={visible ? "text" : "password"}
@@ -37,12 +35,11 @@ export default function PasswordInput({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         autoComplete={autoComplete}
-        className="grow bg-transparent outline-none"
       />
       <button
         type="button"
         onClick={() => setVisible((v) => !v)}
-        className="text-base-content/50 hover:text-base-content transition-colors cursor-pointer"
+        className="opacity-50 hover:opacity-100 transition-opacity cursor-pointer"
         aria-label={visible ? "Sembunyikan password" : "Tampilkan password"}
         tabIndex={-1}
       >
